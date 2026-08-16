@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم M-GHITH</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --black:#0b0b0d; --black-2:#141317; --gold:#c9a15a; --gold-bright:#f0d495;
+  --cream:#f6efe1; --line:rgba(201,161,90,0.25);
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ background:var(--black); color:var(--cream); font-family:'Cairo',sans-serif; min-height:100vh; }
+h1,h2,h3{ font-family:'Cormorant Garamond',serif; color:var(--gold-bright); }
+
+/* ---------- Login ---------- */
+#loginScreen{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+.login-box{ background:var(--black-2); border:1px solid var(--line); padding:40px 34px; width:100%; max-width:380px; border-radius:6px; }
+.login-box h1{ font-size:2rem; text-align:center; margin-bottom:6px; }
+.login-box p{ text-align:center; color:rgba(246,239,225,.6); font-size:.85rem; margin-bottom:26px; }
+.field{ margin-bottom:16px; }
+.field label{ display:block; font-size:.8rem; color:var(--gold); margin-bottom:6px; }
+.field input, .field select, .field textarea{
+  width:100%; background:var(--black); border:1px solid var(--line); color:var(--cream);
+  padding:11px 12px; border-radius:4px; font-family:inherit; font-size:.95rem;
+}
+.field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--gold); }
+.btn{ display:inline-block; background:linear-gradient(120deg,#8a6a2f,var(--gold),var(--gold-bright)); color:var(--black);
+  border:none; padding:12px 22px; border-radius:4px; font-weight:700; cursor:pointer; font-family:inherit; font-size:.9rem; }
+.btn:hover{ filter:brightness(1.08); }
+.btn-danger{ background:#c94040; color:#fff; }
+.btn-ghost{ background:transparent; border:1px solid var(--line); color:var(--cream); }
+.btn-sm{ padding:7px 14px; font-size:.8rem; }
+.btn-full{ width:100%; }
+#loginError{ color:#ff8080; font-size:.85rem; text-align:center; margin-top:12px; min-height:1.2em; }
+
+/* ---------- Dashboard shell ---------- */
+#app{ display:none; min-height:100vh; }
+.topbar{ display:flex; align-items:center; justify-content:space-between; padding:16px 26px; border-bottom:1px solid var(--line); background:var(--black-2); }
+.topbar h1{ font-size:1.4rem; }
+.tabs{ display:flex; gap:6px; padding:16px 26px 0; flex-wrap:wrap; }
+.tab-btn{ background:transparent; border:1px solid var(--line); color:var(--cream); padding:10px 18px; border-radius:20px; cursor:pointer; font-family:inherit; font-size:.85rem; }
+.tab-btn.active{ background:var(--gold); color:var(--black); border-color:var(--gold); font-weight:700; }
+.panel{ display:none; padding:24px 26px 60px; }
+.panel.active{ display:block; }
+.panel-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
+
+table{ width:100%; border-collapse:collapse; background:var(--black-2); border-radius:6px; overflow:hidden; }
+th,td{ padding:12px 14px; text-align:right; border-bottom:1px solid var(--line); font-size:.88rem; }
+th{ color:var(--gold); font-weight:700; background:rgba(201,161,90,0.06); }
+tr:last-child td{ border-bottom:none; }
+td img{ width:42px; height:42px; object-fit:cover; border-radius:4px; }
+.row-actions{ display:flex; gap:8px; }
+.badge{ display:inline-block; padding:3px 10px; border-radius:20px; font-size:.72rem; border:1px solid var(--gold-deep,#8a6a2f); color:var(--gold-bright); }
+.empty-msg{ text-align:center; padding:40px; color:rgba(246,239,225,.5); }
+
+/* ---------- Modal ---------- */
+.modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; z-index:500; padding:20px; }
+.modal-overlay.open{ display:flex; }
+.modal{ background:var(--black-2); border:1px solid var(--gold); padding:28px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto; border-radius:6px; }
+.modal h2{ font-size:1.4rem; margin-bottom:18px; }
+.form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-grid .full{ grid-column:1 / -1; }
+.modal-actions{ display:flex; gap:10px; margin-top:20px; justify-content:flex-end; }
+.toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--gold-bright); color:var(--black);
+  padding:12px 22px; border-radius:20px; font-weight:700; z-index:600; display:none; font-size:.88rem; }
+@media (max-width:640px){ .form-grid{ grid-template-columns:1fr; } table{ font-size:.78rem; } th,td{ padding:8px 8px; } }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginScreen">
+  <form class="login-box" id="loginForm">
+    <h1>M-GHITH</h1>
+    <p>لوحة التحكم — دخول الأدمن فقط</p>
+    <div class="field">
+      <label>الإيميل</label>
+      <input type="email" id="loginEmail" required>
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" id="loginPass" required>
+    </div>
+    <button type="submit" class="btn btn-full">دخول</button>
+    <p id="loginError"></p>
+  </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <div class="topbar">
+    <h1>لوحة تحكم M-GHITH</h1>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="products">المنتجات</button>
+    <button class="tab-btn" data-tab="categories">الأقسام</button>
+    <button class="tab-btn" data-tab="branches">الفروع</button>
+  </div>
+
+  <!-- Products -->
+  <div class="panel active" id="panel-products">
+    <div class="panel-head">
+      <h2>المنتجات</h2>
+      <button class="btn" id="addProductBtn">+ إضافة منتج</button>
+    </div>
+    <table>
+      <thead><tr><th>صورة</th><th>الاسم</th><th>القسم</th><th>العيار</th><th>السعر</th><th>الحالة</th><th></th></tr></thead>
+      <tbody id="productsTable"></tbody>
+    </table>
+    <p class="empty-msg" id="productsEmpty" style="display:none;">لا توجد منتجات بعد — دوس "إضافة منتج"</p>
+  </div>
+
+  <!-- Categories -->
+  <div class="panel" id="panel-categories">
+    <div class="panel-head">
+      <h2>الأقسام</h2>
+      <button class="btn" id="addCategoryBtn">+ إضافة قسم</button>
+    </div>
+    <table>
+      <thead><tr><th>الاسم (عربي)</th><th>الاسم (إنجليزي)</th><th>Slug</th><th></th></tr></thead>
+      <tbody id="categoriesTable"></tbody>
+    </table>
+  </div>
+
+  <!-- Branches -->
+  <div class="panel" id="panel-branches">
+    <div class="panel-head">
+      <h2>الفروع</h2>
+      <button class="btn" id="addBranchBtn">+ إضافة فرع</button>
+    </div>
+    <table>
+      <thead><tr><th>الاسم</th><th>العنوان</th><th>التليفونات</th><th>رئيسي؟</th><th></th></tr></thead>
+      <tbody id="branchesTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay" id="productModal">
+  <form class="modal" id="productForm">
+    <h2 id="productModalTitle">إضافة منتج</h2>
+    <input type="hidden" id="pId">
+    <div class="form-grid">
+      <div class="field full"><label>الاسم (عربي)</label><input type="text" id="pNameAr" required></div>
+      <div class="field full"><label>الاسم (إنجليزي)</label><input type="text" id="pNameEn"></div>
+      <div class="field full"><label>الوصف (عربي) — اختياري</label><textarea id="pDescAr" rows="2"></textarea></div>
+      <div class="field"><label>السعر — اختياري</label><input type="number" id="pPrice" step="0.01"></div>
+      <div class="field">
+        <label>العيار</label>
+        <select id="pKarat"><option value="">بدون تحديد</option><option value="18K">عيار 18</option><option value="21K">عيار 21</option></select>
+      </div>
+      <div class="field"><label>القسم</label><select id="pCategory"></select></div>
+      <div class="field"><label>الفرع</label><select id="pBranch"><option value="">كل الفروع</option></select></div>
+      <div class="field"><label>الحالة</label>
+        <select id="pStatus"><option value="available">متاح</option><option value="sold">تم بيعه</option><option value="hidden">مخفي</option></select>
+      </div>
+      <div class="field full"><label>صورة المنتج</label><input type="file" id="pImageFile" accept="image/*"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="productCancel">إلغاء</button>
+      <button type="submit" class="btn">حفظ</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal-overlay" id="categoryModal">
+  <form class="modal" id="categoryForm">
+    <h2 id="categoryModalTitle">إضافة قسم</h2>
+    <input type="hidden" id="cId">
+    <div class="field"><label>الاسم (عربي)</label><input type="text" id="cNameAr" required></div>
+    <div class="field"><label>الاسم (إنجليزي)</label><input type="text" id="cNameEn"></div>
+    <div class="field"><label>Slug (إنجليزي، بدون مسافات)</label><input type="text" id="cSlug" required></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="categoryCancel">إلغاء</button>
+      <button type="submit" class="btn">حفظ</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal-overlay" id="branchModal">
+  <form class="modal" id="branchForm">
+    <h2 id="branchModalTitle">إضافة فرع</h2>
+    <input type="hidden" id="bId">
+    <div class="field"><label>الاسم (عربي)</label><input type="text" id="bNameAr" required></div>
+    <div class="field"><label>الاسم (إنجليزي)</label><input type="text" id="bNameEn"></div>
+    <div class="field"><label>العنوان</label><input type="text" id="bAddress"></div>
+    <div class="field"><label>التليفونات</label><input type="text" id="bPhones" placeholder="رقم1 / رقم2"></div>
+    <div class="field"><label>رابط خرائط جوجل</label><input type="text" id="bMaps"></div>
+    <div class="field"><label><input type="checkbox" id="bIsMain" style="width:auto;"> الفرع الرئيسي</label></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="branchCancel">إلغاء</button>
+      <button type="submit" class="btn">حفظ</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   M-GHITH Admin Dashboard — connects to the real Supabase project.
+   ========================================================================== */
+const SUPABASE_URL = 'https://ahdxovkorsrkzdlmkabn.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFoZHhvdmtvcnNya3pkbG1rYWJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5MDQ0NzksImV4cCI6MjEwMjQ4MDQ3OX0._KmIPw8SzOW6AFroOQC1UVUiLgyNH-1Icw7SK_G0G8I';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2600);
+}
+
+/* ---------------- AUTH ---------------- */
+const loginScreen = document.getElementById('loginScreen');
+const app = document.getElementById('app');
+
+async function checkSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) { loginScreen.style.display = 'none'; app.style.display = 'block'; loadAll(); }
+  else { loginScreen.style.display = 'flex'; app.style.display = 'none'; }
+}
+
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPass').value;
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { errEl.textContent = 'بيانات الدخول غير صحيحة.'; return; }
+  checkSession();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  await sb.auth.signOut();
+  checkSession();
+});
+
+checkSession();
+
+/* ---------------- TABS ---------------- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------------- LOAD ALL ---------------- */
+let categoriesCache = [];
+let branchesCache = [];
+
+async function loadAll() {
+  await loadCategories();
+  await loadBranches();
+  await loadProducts();
+}
+
+/* ---------------- CATEGORIES ---------------- */
+async function loadCategories() {
+  const { data, error } = await sb.from('categories').select('*').order('sort_order');
+  if (error) { showToast('خطأ في تحميل الأقسام'); return; }
+  categoriesCache = data || [];
+  const tbody = document.getElementById('categoriesTable');
+  tbody.innerHTML = categoriesCache.map(c => `
+    <tr>
+      <td>${c.name_ar}</td><td>${c.name_en || ''}</td><td>${c.slug}</td>
+      <td class="row-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editCategory('${c.id}')">تعديل</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCategory('${c.id}')">حذف</button>
+      </td>
+    </tr>`).join('');
+
+  const catSelect = document.getElementById('pCategory');
+  catSelect.innerHTML = categoriesCache.map(c => `<option value="${c.id}">${c.name_ar}</option>`).join('');
+}
+
+document.getElementById('addCategoryBtn').addEventListener('click', () => {
+  document.getElementById('categoryForm').reset();
+  document.getElementById('cId').value = '';
+  document.getElementById('categoryModalTitle').textContent = 'إضافة قسم';
+  document.getElementById('categoryModal').classList.add('open');
+});
+document.getElementById('categoryCancel').addEventListener('click', () => document.getElementById('categoryModal').classList.remove('open'));
+
+window.editCategory = (id) => {
+  const c = categoriesCache.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('cId').value = c.id;
+  document.getElementById('cNameAr').value = c.name_ar;
+  document.getElementById('cNameEn').value = c.name_en || '';
+  document.getElementById('cSlug').value = c.slug;
+  document.getElementById('categoryModalTitle').textContent = 'تعديل قسم';
+  document.getElementById('categoryModal').classList.add('open');
+};
+
+window.deleteCategory = async (id) => {
+  if (!confirm('متأكد إنك عايز تمسح القسم ده؟')) return;
+  const { error } = await sb.from('categories').delete().eq('id', id);
+  if (error) { showToast('حصل خطأ في الحذف'); return; }
+  showToast('اتمسح بنجاح');
+  loadCategories();
+};
+
+document.getElementById('categoryForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = document.getElementById('cId').value;
+  const payload = {
+    name_ar: document.getElementById('cNameAr').value.trim(),
+    name_en: document.getElementById('cNameEn').value.trim(),
+    slug: document.getElementById('cSlug').value.trim(),
+  };
+  const { error } = id
+    ? await sb.from('categories').update(payload).eq('id', id)
+    : await sb.from('categories').insert(payload);
+  if (error) { showToast('حصل خطأ: ' + error.message); return; }
+  document.getElementById('categoryModal').classList.remove('open');
+  showToast('اتحفظ بنجاح');
+  loadCategories();
+});
+
+/* ---------------- BRANCHES ---------------- */
+async function loadBranches() {
+  const { data, error } = await sb.from('branches').select('*').order('is_main', { ascending: false });
+  if (error) { showToast('خطأ في تحميل الفروع'); return; }
+  branchesCache = data || [];
+  const tbody = document.getElementById('branchesTable');
+  tbody.innerHTML = branchesCache.map(b => `
+    <tr>
+      <td>${b.name_ar}</td><td>${b.address || ''}</td><td>${b.phones || ''}</td>
+      <td>${b.is_main ? '⭐ نعم' : '—'}</td>
+      <td class="row-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editBranch('${b.id}')">تعديل</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteBranch('${b.id}')">حذف</button>
+      </td>
+    </tr>`).join('');
+
+  const branchSelect = document.getElementById('pBranch');
+  branchSelect.innerHTML = '<option value="">كل الفروع</option>' + branchesCache.map(b => `<option value="${b.id}">${b.name_ar}</option>`).join('');
+}
+
+document.getElementById('addBranchBtn').addEventListener('click', () => {
+  document.getElementById('branchForm').reset();
+  document.getElementById('bId').value = '';
+  document.getElementById('branchModalTitle').textContent = 'إضافة فرع';
+  document.getElementById('branchModal').classList.add('open');
+});
+document.getElementById('branchCancel').addEventListener('click', () => document.getElementById('branchModal').classList.remove('open'));
+
+window.editBranch = (id) => {
+  const b = branchesCache.find(x => x.id === id);
+  if (!b) return;
+  document.getElementById('bId').value = b.id;
+  document.getElementById('bNameAr').value = b.name_ar;
+  document.getElementById('bNameEn').value = b.name_en || '';
+  document.getElementById('bAddress').value = b.address || '';
+  document.getElementById('bPhones').value = b.phones || '';
+  document.getElementById('bMaps').value = b.maps_url || '';
+  document.getElementById('bIsMain').checked = !!b.is_main;
+  document.getElementById('branchModalTitle').textContent = 'تعديل فرع';
+  document.getElementById('branchModal').classList.add('open');
+};
+
+window.deleteBranch = async (id) => {
+  if (!confirm('متأكد إنك عايز تمسح الفرع ده؟')) return;
+  const { error } = await sb.from('branches').delete().eq('id', id);
+  if (error) { showToast('حصل خطأ في الحذف'); return; }
+  showToast('اتمسح بنجاح');
+  loadBranches();
+};
+
+document.getElementById('branchForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = document.getElementById('bId').value;
+  const payload = {
+    name_ar: document.getElementById('bNameAr').value.trim(),
+    name_en: document.getElementById('bNameEn').value.trim(),
+    address: document.getElementById('bAddress').value.trim(),
+    phones: document.getElementById('bPhones').value.trim(),
+    maps_url: document.getElementById('bMaps').value.trim(),
+    is_main: document.getElementById('bIsMain').checked,
+  };
+  const { error } = id
+    ? await sb.from('branches').update(payload).eq('id', id)
+    : await sb.from('branches').insert(payload);
+  if (error) { showToast('حصل خطأ: ' + error.message); return; }
+  document.getElementById('branchModal').classList.remove('open');
+  showToast('اتحفظ بنجاح');
+  loadBranches();
+});
+
+/* ---------------- PRODUCTS ---------------- */
+let productsCache = [];
+
+async function loadProducts() {
+  const { data, error } = await sb.from('products').select('*, categories(name_ar)').order('created_at', { ascending: false });
+  if (error) { showToast('خطأ في تحميل المنتجات'); return; }
+  productsCache = data || [];
+  const tbody = document.getElementById('productsTable');
+  document.getElementById('productsEmpty').style.display = productsCache.length ? 'none' : 'block';
+  tbody.innerHTML = productsCache.map(p => `
+    <tr>
+      <td>${p.image_url ? `<img src="${p.image_url}" alt="">` : '—'}</td>
+      <td>${p.name_ar}</td>
+      <td>${p.categories ? p.categories.name_ar : '—'}</td>
+      <td>${p.karat ? `<span class="badge">${p.karat}</span>` : '—'}</td>
+      <td>${p.price ? p.price + ' ج.م' : 'للاستفسار'}</td>
+      <td>${p.status === 'available' ? 'متاح' : p.status === 'sold' ? 'تم بيعه' : 'مخفي'}</td>
+      <td class="row-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editProduct('${p.id}')">تعديل</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">حذف</button>
+      </td>
+    </tr>`).join('');
+}
+
+document.getElementById('addProductBtn').addEventListener('click', () => {
+  document.getElementById('productForm').reset();
+  document.getElementById('pId').value = '';
+  document.getElementById('productModalTitle').textContent = 'إضافة منتج';
+  document.getElementById('productModal').classList.add('open');
+});
+document.getElementById('productCancel').addEventListener('click', () => document.getElementById('productModal').classList.remove('open'));
+
+window.editProduct = (id) => {
+  const p = productsCache.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('pId').value = p.id;
+  document.getElementById('pNameAr').value = p.name_ar;
+  document.getElementById('pNameEn').value = p.name_en || '';
+  document.getElementById('pDescAr').value = p.description_ar || '';
+  document.getElementById('pPrice').value = p.price || '';
+  document.getElementById('pKarat').value = p.karat || '';
+  document.getElementById('pCategory').value = p.category_id || '';
+  document.getElementById('pBranch').value = p.branch_id || '';
+  document.getElementById('pStatus').value = p.status || 'available';
+  document.getElementById('productModalTitle').textContent = 'تعديل منتج';
+  document.getElementById('productModal').classList.add('open');
+};
+
+window.deleteProduct = async (id) => {
+  if (!confirm('متأكد إنك عايز تمسح المنتج ده؟')) return;
+  const { error } = await sb.from('products').delete().eq('id', id);
+  if (error) { showToast('حصل خطأ في الحذف'); return; }
+  showToast('اتمسح بنجاح');
+  loadProducts();
+};
+
+document.getElementById('productForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = document.getElementById('pId').value;
+  const fileInput = document.getElementById('pImageFile');
+  let imageUrl = id ? (productsCache.find(x => x.id === id)?.image_url || null) : null;
+
+  if (fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    const path = `${Date.now()}-${file.name}`;
+    const { error: uploadError } = await sb.storage.from('product-images').upload(path, file);
+    if (uploadError) { showToast('فشل رفع الصورة: ' + uploadError.message); return; }
+    const { data: pub } = sb.storage.from('product-images').getPublicUrl(path);
+    imageUrl = pub.publicUrl;
+  }
+
+  const payload = {
+    name_ar: document.getElementById('pNameAr').value.trim(),
+    name_en: document.getElementById('pNameEn').value.trim(),
+    description_ar: document.getElementById('pDescAr').value.trim(),
+    price: document.getElementById('pPrice').value || null,
+    karat: document.getElementById('pKarat').value || null,
+    category_id: document.getElementById('pCategory').value || null,
+    branch_id: document.getElementById('pBranch').value || null,
+    status: document.getElementById('pStatus').value,
+    image_url: imageUrl,
+  };
+
+  const { error } = id
+    ? await sb.from('products').update(payload).eq('id', id)
+    : await sb.from('products').insert(payload);
+  if (error) { showToast('حصل خطأ: ' + error.message); return; }
+  document.getElementById('productModal').classList.remove('open');
+  showToast('اتحفظ بنجاح');
+  loadProducts();
+});
+
+// Close modals on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+  ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M-GHITH | محمد غيث للمجوهرات — Luxury Jewelry Since 1995</title>
+<meta name="description" content="محمد غيث للمجوهرات — Authorized distributor for Lazurde, BTC, Egypt Gold, Andria George, Fine and Remas. Trusted jewelry house in Dakahlia since 1995. Gold rings, necklaces, bracelets, earrings, wedding rings & gold bars.">
+<meta name="keywords" content="محمد غيث للمجوهرات, M Ghith, gold jewelry Dakahlia, Mit Ghamr jewelry, Aga jewelry, Lazurde Egypt, gold rings Egypt, wedding rings Egypt">
+<meta name="author" content="M-GHITH Jewelry">
+<meta property="og:title" content="M-GHITH | محمد غيث للمجوهرات">
+<meta property="og:description" content="Luxury jewelry house established 1995. Authorized distributor for Lazurde, BTC, Egypt Gold, Andria George, Fine and Remas.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@200;300;400;500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader">
+  <canvas id="loaderCanvas"></canvas>
+  <div class="loader-text">
+    <span class="loader-word">M-GHITH</span>
+    <span class="loader-sub">Fine Jewelry &amp; Gold</span>
+  </div>
+  <div class="loader-bar"><span id="loaderProgress"></span></div>
+</div>
+
+<!-- ============ GOLDEN THREAD ============ -->
+<svg class="thread-svg" id="threadSvg" viewBox="0 0 4 1000" preserveAspectRatio="none">
+  <path id="threadPath" d="M2,0 L2,1000" />
+  <path id="threadFill" d="M2,0 L2,1000" />
+</svg>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <img src="assets/images/logo-mghith.png" alt="محمد غيث" class="logo-img">
+      <span class="logo-en">M-GHITH</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about"><span>01</span><em data-i18n="navAbout">About</em></a>
+      <a href="#branches"><span>02</span><em data-i18n="navBranches">Branches</em></a>
+      <a href="#brands"><span>03</span><em data-i18n="navBrands">Brands</em></a>
+      <a href="#products"><span>04</span><em data-i18n="navProducts">Collections</em></a>
+      <a href="#gallery"><span>05</span><em data-i18n="navGallery">Gallery</em></a>
+      <a href="#contact"><span>06</span><em data-i18n="navContact">Visit</em></a>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+        <span class="lt-en">EN</span><span class="lt-sep">/</span><span class="lt-ar">AR</span>
+      </button>
+      <button class="account-btn" id="accountBtn" aria-label="Account">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5v3h18v-3c0-2.8-4.6-5-9-5z"/></svg>
+        <span class="account-dot" id="accountDot"></span>
+      </button>
+      <a href="tel:01280222283" class="nav-cta" data-i18n="navCta">Call Now</a>
+    </div>
+
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ ACCOUNT PANEL ============ -->
+<div class="modal-overlay" id="accountOverlay">
+  <div class="modal account-modal">
+    <button class="modal-close" id="accountClose">&times;</button>
+
+    <div id="authTabs" class="auth-tabs">
+      <button class="auth-tab active" data-tab="login" id="tabLogin"><span data-i18n="authLogin">Sign In</span></button>
+      <button class="auth-tab" data-tab="signup" id="tabSignup"><span data-i18n="authSignup">Create Account</span></button>
+    </div>
+
+    <form id="loginForm" class="auth-form active">
+      <p class="form-title" data-i18n="authWelcome">Welcome back</p>
+      <p class="form-sub" data-i18n="authLoginSub">Sign in to view and manage your saved pieces.</p>
+      <div class="field"><input type="text" id="loginEmail" required placeholder=" "><label for="loginEmail" data-i18n="fieldEmailPhone">Email or Phone</label></div>
+      <div class="field"><input type="password" id="loginPass" required placeholder=" "><label for="loginPass" data-i18n="fieldPassword">Password</label></div>
+      <button type="submit" class="btn btn-gold btn-full"><span data-i18n="authLoginBtn">Sign In</span></button>
+      <p class="form-note" id="loginNote"></p>
+    </form>
+
+    <form id="signupForm" class="auth-form">
+      <p class="form-title" data-i18n="authJoin">Join M-GHITH</p>
+      <p class="form-sub" data-i18n="authSignupSub">Create an account to save favorites and show them to us in-store.</p>
+      <div class="field"><input type="text" id="suName" required placeholder=" "><label for="suName" data-i18n="fieldName">Full Name</label></div>
+      <div class="field"><input type="tel" id="suPhone" required placeholder=" "><label for="suPhone" data-i18n="fieldPhone">Phone Number</label></div>
+      <div class="field"><input type="email" id="suEmail" required placeholder=" "><label for="suEmail" data-i18n="fieldEmail">Email</label></div>
+      <div class="field"><input type="password" id="suPass" required placeholder=" " minlength="4"><label for="suPass" data-i18n="fieldPassword">Password</label></div>
+      <button type="submit" class="btn btn-gold btn-full"><span data-i18n="authSignupBtn">Create Account</span></button>
+      <p class="form-note" id="signupNote"></p>
+    </form>
+
+    <div id="accountLogged" class="account-logged">
+      <div class="al-head">
+        <div class="al-avatar" id="alAvatar">A</div>
+        <div>
+          <p class="al-name" id="alName">Name</p>
+          <p class="al-phone" id="alPhone">Phone</p>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-full" id="viewFavBtn">
+        <span data-i18n="viewFavorites">View My Favorites</span> <em class="fav-count" id="favCountBadge">0</em>
+      </button>
+      <button class="btn btn-line" id="logoutBtn"><span data-i18n="signOut">Sign Out</span></button>
+      <p class="account-hint" data-i18n="accountHint">Show your saved list to our team in any branch — we'll pull up exactly what caught your eye.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FAVORITES PANEL ============ -->
+<div class="modal-overlay" id="favOverlay">
+  <div class="modal fav-modal">
+    <button class="modal-close" id="favClose">&times;</button>
+    <p class="form-title" data-i18n="myFavorites">My Favorites</p>
+    <p class="form-sub" data-i18n="favSub">Save this reference code, or simply show this screen to our team in-store.</p>
+    <div class="fav-code" id="favCode">MG-000000</div>
+    <div class="fav-grid" id="favGrid"></div>
+    <p class="fav-empty" id="favEmpty" data-i18n="favEmptyMsg">You haven't saved any pieces yet. Tap the heart on any item to add it here.</p>
+  </div>
+</div>
+
+<!-- ============ CHAT WIDGET ============ -->
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div>
+      <p class="chat-title">M-GHITH</p>
+      <p class="chat-status"><span></span> <em data-i18n="chatOnline">Usually replies within minutes</em></p>
+    </div>
+    <button id="chatClose" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot" data-i18n="chatWelcome">Ahlan! Welcome to M-GHITH. How can we help — a ring, a necklace, or a visit to one of our branches?</div>
+  </div>
+  <form class="chat-input" id="chatForm">
+    <input type="text" id="chatInput" data-i18n-ph="chatPh" placeholder="Type your message…" autocomplete="off">
+    <button type="submit" aria-label="Send">&#10148;</button>
+  </form>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="assets/images/106464.jpg" alt="M Ghith diamond ring" class="hero-slide active" data-slide="0">
+    <img src="assets/images/106474.jpg" alt="M Ghith gold ring" class="hero-slide" data-slide="1">
+    <img src="assets/images/106468.jpg" alt="M Ghith gold necklace" class="hero-slide" data-slide="2">
+    <div class="hero-veil"></div>
+  </div>
+  <canvas id="particleCanvas" class="hero-particles"></canvas>
+
+  <div class="hero-dots" id="heroDots">
+    <button class="hero-dot active" data-go="0" aria-label="Slide 1"></button>
+    <button class="hero-dot" data-go="1" aria-label="Slide 2"></button>
+    <button class="hero-dot" data-go="2" aria-label="Slide 3"></button>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow reveal-up" data-i18n="heroEyebrow">Est. 1995 &mdash; Dakahlia, Egypt</p>
+    <h1 class="hero-title">
+      <img src="assets/images/logo-mghith.png" alt="محمد غيث للمجوهرات" class="hero-logo-img reveal-up" style="--d:0.05s">
+      <span class="hero-en reveal-up" style="--d:0.18s">M-GHITH</span>
+    </h1>
+    <p class="hero-tagline reveal-up" style="--d:0.3s" data-i18n="heroTagline">Luxury Jewelry, Since 1995</p>
+    <div class="hero-actions reveal-up" style="--d:0.42s">
+      <a href="tel:01280222283" class="btn btn-gold"><span data-i18n="navCta">Call Now</span></a>
+      <a href="https://wa.me/201280222283" target="_blank" rel="noopener" class="btn btn-ghost"><span data-i18n="btnWhatsapp">WhatsApp</span></a>
+      <a href="https://www.tiktok.com/@mohamedghith_jewelry" target="_blank" rel="noopener" class="btn btn-line"><span data-i18n="btnTiktok">TikTok</span></a>
+      <a href="https://www.facebook.com/share/1CEuHFqPZn/" target="_blank" rel="noopener" class="btn btn-line"><span data-i18n="btnFacebook">Visit Facebook</span></a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span></span>
+    <p data-i18n="scrollLabel">Scroll</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="about-grain"></div>
+  <div class="section-inner about-grid">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <img src="assets/images/106477.jpg" alt="Handcrafted gold ring by M Ghith Jewelry">
+      </div>
+      <div class="about-badge">
+        <span class="num">30+</span>
+        <span class="lbl" data-i18n="aboutBadgeLbl">Years of<br>Craft</span>
+      </div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow reveal" data-i18n="aboutEyebrow">Our House</p>
+      <h2 class="reveal" data-i18n="aboutTitle">A Name With History,<br>Written In Gold.</h2>
+      <p class="body-lg reveal" data-i18n="aboutBody1">Mohamed Ghith Jewelry is one of the most trusted jewelry houses in Dakahlia, established in 1995 with more than 30 years of experience in fine gold and jewelry.</p>
+      <p class="body reveal" data-i18n="aboutBody2">We are proud authorized distributors for <strong>L'Azurde</strong>, <strong>BTC</strong>, <strong>Egypt Gold</strong>, <strong>Andria &amp; George</strong>, <strong>Fine Gold Egypt</strong>, <strong>Rimas Gold</strong>, <strong>Zahya Gold</strong>, <strong>Jolie Gold</strong>, <strong>Nassar Diamond</strong> and <strong>EG Diamond</strong> &mdash; bringing internationally recognized craftsmanship to every piece we place in your hands. With branches across Dakahlia, our doors have opened for generations of families marking their most treasured moments in gold.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ BRANCHES ============ -->
+<section class="branches" id="branches">
+  <div class="section-inner">
+    <p class="eyebrow reveal center" data-i18n="branchesEyebrow">Our Branches</p>
+    <h2 class="reveal center" data-i18n="branchesTitle">Three branches, one trusted name.</h2>
+  </div>
+
+  <div class="branches-grid section-inner">
+    <div class="branch-card reveal">
+      <span class="branch-tag" data-i18n="branchTag3">Main Branch</span>
+      <h3 data-i18n="branch3Name">Aga Branch</h3>
+      <p class="branch-addr">البيلوق، مركز أجا<br>محافظة الدقهلية</p>
+      <div class="branch-phones">
+        <a href="tel:01280222281">01280222281</a>
+        <a href="tel:0504458700">0504458700</a>
+      </div>
+      <a class="branch-map" href="https://maps.app.goo.gl/PgJ2uV6Dx5Hjt2rv7?g_st=aw" target="_blank" rel="noopener"><span data-i18n="getDirections">Get Directions</span> &rarr;</a>
+    </div>
+
+    <div class="branch-card reveal">
+      <span class="branch-tag" data-i18n="branchTag1">Mit Ghamr</span>
+      <h3 data-i18n="branch1Name">Mit Ghamr — Branch 1</h3>
+      <p class="branch-addr">شارع الحرية، الصاغة، بجوار بنك CIB<br>ميت غمر، الدقهلية</p>
+      <div class="branch-phones">
+        <a href="tel:01280222283">01280222283</a>
+        <a href="tel:0504915757">0504915757</a>
+      </div>
+      <a class="branch-map" href="https://www.google.com/maps?q=%D8%A7%D9%84%D8%B5%D8%A7%D8%BA%D8%A9%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%A9%20%D9%85%D9%8A%D8%AA%20%D8%BA%D9%85%D8%B1" target="_blank" rel="noopener"><span data-i18n="getDirections">Get Directions</span> &rarr;</a>
+    </div>
+
+    <div class="branch-card reveal">
+      <span class="branch-tag" data-i18n="branchTag2">Mit Ghamr</span>
+      <h3 data-i18n="branch2Name">Mit Ghamr — Branch 2</h3>
+      <p class="branch-addr" data-i18n="branch2AddrNote">Al Saga District, Mit Ghamr, Dakahlia</p>
+      <div class="branch-phones">
+        <a href="tel:0504906665">0504906665</a>
+      </div>
+      <a class="branch-map" href="https://www.google.com/maps?q=%D8%A7%D9%84%D8%B5%D8%A7%D8%BA%D8%A9%20%D9%85%D9%8A%D8%AA%20%D8%BA%D9%85%D8%B1" target="_blank" rel="noopener"><span data-i18n="getDirections">Get Directions</span> &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAND PARTNERS ============ -->
+<section class="brands" id="brands">
+  <div class="section-inner">
+    <p class="eyebrow reveal center" data-i18n="brandsEyebrow">Authorized Distributor</p>
+    <h2 class="reveal center" data-i18n="brandsTitle">An Authorized Distributor for the World's Leading Names.</h2>
+  </div>
+  <div class="brands-marquee">
+    <div class="brands-track">
+      <span>L'Azurde</span><span class="dot">&#9670;</span>
+      <span>BTC</span><span class="dot">&#9670;</span>
+      <span>Egypt&nbsp;Gold</span><span class="dot">&#9670;</span>
+      <span>Andria&nbsp;&amp;&nbsp;George</span><span class="dot">&#9670;</span>
+      <span>Fine&nbsp;Gold&nbsp;Egypt</span><span class="dot">&#9670;</span>
+      <span>Rimas&nbsp;Gold</span><span class="dot">&#9670;</span>
+      <span>Zahya&nbsp;Gold</span><span class="dot">&#9670;</span>
+      <span>Jolie&nbsp;Gold</span><span class="dot">&#9670;</span>
+      <span>Nassar&nbsp;Diamond</span><span class="dot">&#9670;</span>
+      <span>EG&nbsp;Diamond</span><span class="dot">&#9670;</span>
+      <span>L'Azurde</span><span class="dot">&#9670;</span>
+      <span>BTC</span><span class="dot">&#9670;</span>
+      <span>Egypt&nbsp;Gold</span><span class="dot">&#9670;</span>
+      <span>Andria&nbsp;&amp;&nbsp;George</span><span class="dot">&#9670;</span>
+      <span>Fine&nbsp;Gold&nbsp;Egypt</span><span class="dot">&#9670;</span>
+      <span>Rimas&nbsp;Gold</span><span class="dot">&#9670;</span>
+      <span>Zahya&nbsp;Gold</span><span class="dot">&#9670;</span>
+      <span>Jolie&nbsp;Gold</span><span class="dot">&#9670;</span>
+      <span>Nassar&nbsp;Diamond</span><span class="dot">&#9670;</span>
+      <span>EG&nbsp;Diamond</span><span class="dot">&#9670;</span>
+    </div>
+  </div>
+  <div class="brands-grid">
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/lazurde.png" alt="L'Azurde"></div></div>
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/btc.png" alt="BTC"></div></div>
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/egypt-gold.png" alt="Egypt Gold"></div></div>
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/andria-george.png" alt="Andria & George Gold"></div></div>
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/fine-gold-egypt.png" alt="Fine Gold Egypt"></div></div>
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/rimas-gold.png" alt="Rimas Gold"></div></div>
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/zahya-gold.png" alt="Zahya Gold"></div></div>
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/jolie-gold.png" alt="Jolie Gold"></div></div>
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/nassar-diamond.png" alt="Nassar Diamond"></div></div>
+    <div class="brand-card reveal"><div class="brand-logo-slot"><img src="assets/images/brands/eg-diamond.png" alt="EG Diamond"></div></div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products" id="products">
+  <div class="section-inner">
+    <p class="eyebrow reveal center" data-i18n="productsEyebrow">Collections</p>
+    <h2 class="reveal center" data-i18n="productsTitle">Crafted for every occasion.</h2>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card reveal" data-fav-id="p-rings" data-fav-img="assets/images/106474.jpg" data-fav-name="Gold Rings" data-category="rings">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <a class="pc-link" href="#gallery"><div class="pc-img"><img src="assets/images/106474.jpg" alt="Gold Rings collection" loading="lazy"></div></a>
+      <div class="pc-info">
+        <h3 data-i18n="prod1Name">Gold Rings</h3>
+        <p data-i18n="prod1Desc">Statement pieces, hand-finished in 18k &amp; 21k gold.</p>
+        <span class="pc-arrow">&rarr;</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-fav-id="p-necklaces" data-fav-img="assets/images/106468.jpg" data-fav-name="Necklaces" data-category="necklaces">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <a class="pc-link" href="#gallery"><div class="pc-img"><img src="assets/images/106468.jpg" alt="Necklaces collection" loading="lazy"></div></a>
+      <div class="pc-info">
+        <h3 data-i18n="prod2Name">Necklaces</h3>
+        <p data-i18n="prod2Desc">From delicate chains to sculptural centerpieces.</p>
+        <span class="pc-arrow">&rarr;</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-fav-id="p-bracelets" data-fav-img="assets/images/114193.jpg" data-fav-name="Bracelets" data-category="asawir">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <a class="pc-link" href="#gallery"><div class="pc-img"><img src="assets/images/114193.jpg" alt="Bracelets collection" loading="lazy"></div></a>
+      <div class="pc-info">
+        <h3 data-i18n="prod3Name">Bracelets</h3>
+        <p data-i18n="prod3Desc">Flexible chain bracelets in solid gold — see Gawaish and Ansial for bangle styles.</p>
+        <span class="pc-arrow">&rarr;</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-fav-id="p-earrings" data-fav-img="" data-fav-name="Earrings" data-category="earrings">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <a class="pc-link" href="#gallery">
+        <div class="pc-img pc-icon-card"><div class="pc-icon"><svg viewBox="0 0 100 100"><path d="M50 20 L65 45 L50 80 L35 45 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div></div>
+      </a>
+      <div class="pc-info">
+        <h3 data-i18n="prod4Name">Earrings</h3>
+        <p data-i18n="prod4Desc">Studs, drops and hoops for every wardrobe.</p>
+        <span class="pc-arrow">&rarr;</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-fav-id="p-diamond" data-fav-img="assets/images/106463.jpg" data-fav-name="Diamond Rings" data-category="diamond">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <a class="pc-link" href="#gallery"><div class="pc-img"><img src="assets/images/106463.jpg" alt="Diamond Rings collection" loading="lazy"></div></a>
+      <div class="pc-info">
+        <h3 data-i18n="prod5Name">Diamond Rings</h3>
+        <p data-i18n="prod5Desc">Bridal sets that mark a lifetime of promises.</p>
+        <span class="pc-arrow">&rarr;</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-fav-id="p-bars" data-fav-img="assets/images/btc-bars-1.png" data-fav-name="Gold Bars" data-category="bars">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <a class="pc-link" href="#gallery">
+        <div class="pc-img"><img src="assets/images/btc-bars-1.png" alt="BTC certified gold bars" loading="lazy"></div>
+      </a>
+      <div class="pc-info">
+        <h3 data-i18n="prod6Name">Gold Bars</h3>
+        <p data-i18n="prod6Desc">Certified investment gold, weighed &amp; sealed.</p>
+        <span class="pc-arrow">&rarr;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="section-inner">
+    <p class="eyebrow reveal center" data-i18n="galleryEyebrow">Gallery</p>
+    <h2 class="reveal center" data-i18n="galleryTitle">A closer look at the craft.</h2>
+  </div>
+
+  <div class="filter-pills section-inner" id="filterPills">
+    <button class="pill active" data-filter="all" data-i18n="filterAll">All Pieces</button>
+    <button class="pill" data-filter="rings" data-i18n="filterRings">Rings</button>
+    <button class="pill" data-filter="necklaces" data-i18n="filterNecklaces">Necklaces</button>
+    <button class="pill" data-filter="gawaish" data-i18n="filterGawaish">Gawaish</button>
+    <button class="pill" data-filter="asawir" data-i18n="filterAsawir">Bracelets</button>
+    <button class="pill" data-filter="ansial" data-i18n="filterAnsial">Ansial</button>
+    <button class="pill" data-filter="earrings" data-i18n="filterEarrings">Earrings</button>
+    <button class="pill" data-filter="diamond" data-i18n="filterDiamond">Diamond Rings</button>
+    <button class="pill" data-filter="bars" data-i18n="filterBars">Gold Bars</button>
+    <button class="pill" data-filter="specialty" data-i18n="filterSpecialty">Specialty Pieces</button>
+    <button class="pill" data-filter="sets" data-i18n="filterSets">Sets</button>
+  </div>
+
+  <p class="filter-empty" id="filterEmpty" data-i18n="filterEmptyMsg">New pieces in this category are on their way — visit us in-branch to see the full selection.</p>
+  <div class="masonry" id="masonry">
+    <div class="mas-item reveal" data-img="assets/images/106474.jpg" data-category="rings" data-fav-id="g-1" data-fav-name="Marquise Pavé Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106474.jpg" alt="Gold marquise pavé ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106467.jpg" data-category="necklaces" data-fav-id="g-2" data-fav-name="Tassel Necklace">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106467.jpg" alt="Gold tassel necklace" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106475.jpg" data-category="rings" data-fav-id="g-3" data-fav-name="Snake Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106475.jpg" alt="Gold snake ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106465.jpg" data-category="necklaces" data-fav-id="g-4" data-fav-name="Filigree Necklace">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106465.jpg" alt="Gold filigree necklace" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106481.jpg" data-category="rings" data-fav-id="g-5" data-fav-name="Butterfly Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106481.jpg" alt="Gold butterfly ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106473.jpg" data-category="rings" data-fav-id="g-6" data-fav-name="Signet Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106473.jpg" alt="Medusa signet ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106470.jpg" data-category="rings" data-fav-id="g-7" data-fav-name="Shell Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106470.jpg" alt="Gold shell ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106466.jpg" data-category="necklaces" data-fav-id="g-8" data-fav-name="Panel Necklace">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106466.jpg" alt="Gold panel necklace" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106479.jpg" data-category="rings" data-fav-id="g-9" data-fav-name="Swirl Pavé Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106479.jpg" alt="Gold swirl pavé ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106461.jpg" data-category="diamond" data-fav-id="g-10" data-fav-name="Diamond Ring Stack">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106461.jpg" alt="Rose gold wedding ring stack" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106476.jpg" data-category="rings" data-fav-id="g-11" data-fav-name="Calla Lily Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106476.jpg" alt="Calla lily gold ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/106464.jpg" data-category="diamond" data-fav-id="g-12" data-fav-name="Solitaire Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/106464.jpg" alt="Solitaire diamond ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114168.jpg" data-category="rings" data-fav-id="g-13" data-fav-name="Leaf & Horn Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114168.jpg" alt="Pavé leaf and gold horn ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114172.jpg" data-category="rings" data-fav-id="g-14" data-fav-name="Petal Bypass Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114172.jpg" alt="Gold pavé petal bypass ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114171.jpg" data-category="rings" data-fav-id="g-15" data-fav-name="Textured Oval Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114171.jpg" alt="Gold pavé oval ring on engraved band" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114169.jpg" data-category="rings" data-fav-id="g-16" data-fav-name="Ribbon Wrap Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114169.jpg" alt="Gold pavé ribbon wrap ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114173.jpg" data-category="rings" data-fav-id="g-17" data-fav-name="Geometric Square Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114173.jpg" alt="Gold interlocking square ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114170.jpg" data-category="rings" data-fav-id="g-18" data-fav-name="Teardrop Pavé Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114170.jpg" alt="Gold teardrop pavé ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114147.jpg" data-category="diamond" data-fav-id="g-19" data-fav-name="Diamond Cushion Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114147.jpg" alt="Gold pavé cushion ring on studded band" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114180.jpg" data-category="diamond" data-fav-id="g-20" data-fav-name="Diamond Halo Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114180.jpg" alt="White gold diamond halo engagement ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114176.jpg" data-category="diamond" data-fav-id="g-21" data-fav-name="Diamond Bridal Set">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114176.jpg" alt="White gold diamond halo bridal set" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114179.jpg" data-category="diamond" data-fav-id="g-22" data-fav-name="Diamond Eternity Bridal Set">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114179.jpg" alt="White gold chain-link diamond eternity bridal set" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114181.jpg" data-category="diamond" data-fav-id="g-23" data-fav-name="Rose Gold Diamond Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114181.jpg" alt="Rose gold double-band floral diamond ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114177.jpg" data-category="diamond" data-fav-id="g-24" data-fav-name="Diamond Starburst Setting">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114177.jpg" alt="White gold diamond starburst halo setting" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114178.jpg" data-category="diamond" data-fav-id="g-25" data-fav-name="Emerald-Cut Halo Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114178.jpg" alt="White gold emerald-cut diamond halo ring" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114182.jpg" data-category="diamond" data-fav-id="g-26" data-fav-name="Marquise Cluster Bridal Set">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114182.jpg" alt="White gold marquise cluster diamond bridal set" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114175.jpg" data-category="diamond" data-fav-id="g-27" data-fav-name="Pavé Diamond Setting">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114175.jpg" alt="White gold pavé diamond halo setting" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114149.jpg" data-category="diamond" data-fav-id="g-28" data-fav-name="Diamond Halo Setting">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114149.jpg" alt="White gold diamond halo engagement setting" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114146.jpg" data-category="diamond" data-fav-id="g-29" data-fav-name="Enamel Diamond Cluster Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114146.jpg" alt="White gold diamond cluster ring with enamel band" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114148.jpg" data-category="diamond" data-fav-id="g-30" data-fav-name="1.86ct Diamond Cluster Ring">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114148.jpg" alt="White gold diamond cluster ring, 1.86ct" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114194.jpg" data-category="necklaces" data-fav-id="g-31" data-fav-name="Cuban Link Set">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114194.jpg" alt="Gold Cuban link necklace and bracelet set" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114195.jpg" data-category="necklaces" data-fav-id="g-32" data-fav-name="Cuban Chain Necklace">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114195.jpg" alt="Gold Cuban link chain necklace" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114190.jpg" data-category="necklaces" data-fav-id="g-33" data-fav-name="Layered Chain Necklaces">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114190.jpg" alt="Layered gold chain necklaces" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114174.jpg" data-category="necklaces" data-fav-id="g-34" data-fav-name="Swan Pendant Necklace">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114174.jpg" alt="Gold pavé swan pendant necklace" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114193.jpg" data-category="asawir" data-fav-id="g-35" data-fav-name="Tri-Colour Beaded Bracelet">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114193.jpg" alt="Tri-colour gold beaded bracelet" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114196.jpg" data-category="gawaish" data-fav-id="g-36" data-fav-name="Gold Bangle Stack">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114196.jpg" alt="Stacked gold bangles" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114192.jpg" data-category="ansial" data-fav-id="g-37" data-fav-name="Ansial Collection">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114192.jpg" alt="Assorted gold ansial bangles" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114188.jpg" data-category="gawaish" data-fav-id="g-38" data-fav-name="Coiled Bangle Stack">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114188.jpg" alt="Coiled gold bangle stack" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114189.jpg" data-category="asawir" data-fav-id="g-39" data-fav-name="Woven Gold Cuff">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114189.jpg" alt="Wide woven gold cuff bracelet" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114191.jpg" data-category="asawir" data-fav-id="g-40" data-fav-name="Gemstone Star Cuff">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114191.jpg" alt="Gold cuff with ruby and emerald star motifs" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114187.jpg" data-category="gawaish" data-fav-id="g-41" data-fav-name="Woven Gold Bag Charm">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114187.jpg" alt="Miniature woven gold bag charm" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/114186.jpg" data-category="gawaish" data-fav-id="g-42" data-fav-name="Woven Gold Basket Charm">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/114186.jpg" alt="Miniature woven gold basket charm" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/btc-bars-1.png" data-category="bars" data-fav-id="g-43" data-fav-name="BTC Fine Gold Bars 250g">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/btc-bars-1.png" alt="BTC certified 250g fine gold bars" loading="lazy">
+    </div>
+    <div class="mas-item reveal" data-img="assets/images/btc-bars-2.png" data-category="bars" data-fav-id="g-44" data-fav-name="BTC Fine Gold Bars &amp; Coin">
+      <button class="like-btn" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.4 5 6 5c2 0 3.5 1.1 4.3 2.6L12 9.9l1.7-2.3C14.5 6.1 16 5 18 5c3.6 0 5.4 3.4 4 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <img src="assets/images/btc-bars-2.png" alt="BTC certified gold bars and coin, authorized agent" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <div class="lb-media">
+    <img src="" alt="" id="lbImg">
+    <div class="lb-caption" id="lbCaption">
+      <p class="lb-name" id="lbName"></p>
+      <span class="lb-karat" id="lbKarat"></span>
+      <p class="lb-desc" id="lbDesc"></p>
+    </div>
+  </div>
+  <button class="lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+</div>
+
+<!-- ============ STATS ============ -->
+<section class="stats" id="stats">
+  <div class="stats-veil"></div>
+  <div class="section-inner stats-grid">
+    <div class="stat reveal">
+      <span class="stat-num" data-target="30" data-suffix="+">0</span>
+      <span class="stat-label" data-i18n="stat1">Years of Experience</span>
+    </div>
+    <div class="stat reveal">
+      <span class="stat-num" data-target="15000" data-suffix="+">0</span>
+      <span class="stat-label" data-i18n="stat2">Trusted Customers</span>
+    </div>
+    <div class="stat reveal">
+      <span class="stat-num" data-target="3" data-suffix="">0</span>
+      <span class="stat-label" data-i18n="stat3">Branches in Dakahlia</span>
+    </div>
+    <div class="stat reveal">
+      <span class="stat-num" data-target="100" data-suffix="%">0</span>
+      <span class="stat-label" data-i18n="stat4">Trusted Since 1995</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section class="map-section" id="map">
+  <div class="section-inner">
+    <p class="eyebrow reveal center" data-i18n="mapEyebrow">Find Us</p>
+    <h2 class="reveal center" data-i18n="mapTitle">Al Horeya Street, Mit Ghamr.</h2>
+  </div>
+  <div class="map-wrap reveal">
+    <iframe
+      src="https://www.google.com/maps?q=%D8%A7%D9%84%D8%B5%D8%A7%D8%BA%D8%A9%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%A9%20%D9%85%D9%8A%D8%AA%20%D8%BA%D9%85%D8%B1&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="M Ghith Jewelry location on Google Maps">
+    </iframe>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="section-inner contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow reveal" data-i18n="contactEyebrow">Visit / Contact</p>
+      <h2 class="reveal" data-i18n="contactTitle">We're here to help.</h2>
+      <p class="body reveal" data-i18n="contactBody">Whether you're choosing a wedding ring or exploring our latest collection, our team across Dakahlia is ready to welcome you.</p>
+
+      <ul class="contact-list">
+        <li class="reveal">
+          <span class="ci-icon">&#9742;</span>
+          <div><span class="ci-label" data-i18n="ciPhone">Phone</span><a href="tel:01280222283">01280222283</a></div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">&#9993;</span>
+          <div><span class="ci-label" data-i18n="ciEmail">Email</span><a href="mailto:ghith96jewels@gmail.com">ghith96jewels@gmail.com</a></div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">&#9670;</span>
+          <div><span class="ci-label" data-i18n="ciInstagram">Instagram</span><a href="https://instagram.com/ghith_jewelry" target="_blank" rel="noopener">@ghith_jewelry</a></div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">&#9835;</span>
+          <div><span class="ci-label" data-i18n="ciTiktok">TikTok</span><a href="https://www.tiktok.com/@mohamedghith_jewelry" target="_blank" rel="noopener">@mohamedghith_jewelry</a></div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">&#402;</span>
+          <div><span class="ci-label" data-i18n="ciFacebook">Facebook</span><a href="https://www.facebook.com/share/1CEuHFqPZn/" target="_blank" rel="noopener">M Ghith Jewelry</a></div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">&#8981;</span>
+          <div><span class="ci-label" data-i18n="ciAddress">Main Branch</span><span class="addr">شارع الحرية، الصاغة، بجوار بنك CIB<br>ميت غمر، الدقهلية، مصر</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm">
+      <p class="form-title" data-i18n="sendInquiry">Send an inquiry</p>
+      <div class="field">
+        <input type="text" id="cfName" required placeholder=" ">
+        <label for="cfName" data-i18n="fieldName">Full Name</label>
+      </div>
+      <div class="field">
+        <input type="tel" id="cfPhone" required placeholder=" ">
+        <label for="cfPhone" data-i18n="fieldPhone">Phone Number</label>
+      </div>
+      <div class="field">
+        <textarea id="cfMsg" rows="4" required placeholder=" "></textarea>
+        <label for="cfMsg" data-i18n="fieldMsg">Your Message</label>
+      </div>
+      <button type="submit" class="btn btn-gold btn-full">
+        <span data-i18n="sendWhatsapp">Send via WhatsApp</span>
+      </button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="section-inner footer-grid">
+    <div class="footer-brand">
+      <img src="assets/images/logo-mghith.png" alt="محمد غيث" class="logo-img logo-img-footer">
+      <span class="logo-en">M-GHITH</span>
+      <p data-i18n="footerAbout">Fine gold &amp; jewelry, trusted since 1995. Authorized distributor for Lazurde, BTC, Egypt Gold, Andria George, Fine &amp; Remas.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footerExplore">Explore</h4>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#branches" data-i18n="navBranches">Branches</a>
+      <a href="#products" data-i18n="navProducts">Collections</a>
+      <a href="#gallery" data-i18n="navGallery">Gallery</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footerContact">Contact</h4>
+      <a href="tel:01280222283">01280222283</a>
+      <a href="mailto:ghith96jewels@gmail.com">ghith96jewels@gmail.com</a>
+      <a href="https://instagram.com/ghith_jewelry" target="_blank" rel="noopener">@ghith_jewelry</a>
+      <a href="https://www.tiktok.com/@mohamedghith_jewelry" target="_blank" rel="noopener">TikTok @mohamedghith_jewelry</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footerVisit">Visit</h4>
+      <p class="addr">شارع الحرية، الصاغة، ميت غمر<br>فرع أجا<br>الدقهلية، مصر</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p><span data-i18n="footerRights">&copy; <span id="year"></span> M-GHITH — محمد غيث للمجوهرات. All rights reserved.</span></p>
+  </div>
+</footer>
+
+<div class="dock">
+  <button class="dock-btn chat-btn" id="chatOpenBtn" aria-label="Open chat">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v12H7l-3 3V4z"/></svg>
+  </button>
+  <a href="https://wa.me/201280222283" target="_blank" rel="noopener" class="dock-btn wa-btn" aria-label="WhatsApp us">
+    <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.6 6.3 1.6 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22c-2 0-3.9-.5-5.5-1.5l-.4-.2-4.6 1.2 1.2-4.5-.3-.4A9.9 9.9 0 0 1 6 15c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10zm5.4-7.5c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4 0-.1-.2-.2-.5-.3z"/></svg>
+  </a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
